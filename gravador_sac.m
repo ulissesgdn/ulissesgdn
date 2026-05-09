@@ -97,6 +97,8 @@ while ishandle(hFig)
         Drefs = { ...
             'sim/flightmodel/position/indicated_airspeed', ...
             'sim/flightmodel/position/vh_ind_fpm', ...
+            'sim/flightmodel/misc/act_frc_ptch_lb', ...
+            'sim/flightmodel/misc/act_frc_roll_lb', ...
             'sim/cockpit2/engine/actuators/throttle_ratio_all', ...
             'sim/flightmodel/position/beta' ... % NOVO: Ângulo de derrapagem (sideslip) em graus
         };
@@ -105,9 +107,9 @@ while ishandle(hFig)
         if iscell(res), data = cell2mat(res); else, data = res; end
 
         % Extração
-        vel = data(1); vvi = data(2); throt = data(3); beta = data(4);
+        vel = data(1); vvi = data(2); fp = data(3); fr = data(4); throt = data(5); beta = data(6);
         lat = posi(1); lon = posi(2); alt_ft = posi(3) * 3.28084;
-        fp = posi(4); fr = posi(5); psi_az = posi(6);
+        psi_az = posi(6);
 
         % 2. CÁLCULO DE NAVEGAÇÃO
         X_m = (lon - OriginLon) * lon2m;
